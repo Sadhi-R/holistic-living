@@ -42,8 +42,8 @@ try {
     if ((item === '/' || item === '/contact') && !html.includes('https://chat.whatsapp.com/FYN5uO1TqPN1BCLjXB0Sdi')) {
       throw new Error(`${item} is missing the WhatsApp group link`);
     }
-    if ((item === '/' || item === '/contact') && !html.includes('/images/whatsapp-group-qr.png')) {
-      throw new Error(`${item} is missing the WhatsApp group QR`);
+    if (html.includes('/images/whatsapp-group-qr.png')) {
+      throw new Error(`${item} still shows the WhatsApp group QR`);
     }
   }
   const missing = await fetch(`http://127.0.0.1:${port}/missing-page`);

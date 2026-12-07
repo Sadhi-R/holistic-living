@@ -166,12 +166,9 @@ function whatsappGroup() {
   <div>
     <p class="eyebrow">WhatsApp group</p>
     <h2>Join the Mental Mastery group.</h2>
-    <p>Scan the code with the WhatsApp camera, or open the group on this phone or computer. Joining the group is a conversation, not a confirmed seat.</p>
+    <p>Open the group on this phone or computer. Joining the group is a conversation, not a confirmed seat.</p>
     <a class="btn btn-solid" href="${href}" target="_blank" rel="noopener noreferrer">Join the WhatsApp group</a>
   </div>
-  <figure>
-    <img src="${escapeHtml(site.whatsappGroupQr)}" width="900" height="1600" alt="QR code for the Holistic Living Mental Mastery Workshop WhatsApp group. Scan it with the WhatsApp camera to join." loading="lazy" />
-  </figure>
 </div>`;
 }
 

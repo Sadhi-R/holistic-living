@@ -212,10 +212,7 @@ h1, h2, h3 { line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0 1.2rem; }
 
 .wa-join {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2rem;
-  align-items: center;
+  display: block;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
