@@ -183,7 +183,7 @@ function reply(res, asJson, status, message, ok = false, fields = {}) {
     return;
   }
   const title = ok ? 'Enquiry sent' : 'Enquiry not sent';
-  const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${escapeHtml(title)}</title><body style="font-family:Poppins,Arial,sans-serif;padding:2rem;background:#f4efe6"><main style="max-width:38rem;margin:auto;background:#fff;padding:1.4rem;border-radius:16px"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><p><a href="/contact">Return to the contact form</a></p></main></body></html>`;
+  const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${escapeHtml(title)}</title><body style="font-family:Poppins,Arial,sans-serif;padding:2rem;background:#eef3f1;color:#121e1c"><main style="max-width:38rem;margin:auto;background:#fff;padding:1.5rem;border-radius:20px;border:1px solid rgba(14,59,54,.1);box-shadow:0 18px 40px rgba(9,42,38,.08)"><h1 style="color:#092a26;letter-spacing:-.03em">${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><p><a href="/contact" style="color:#1a5550;font-weight:600">Return to the contact form</a></p></main></body></html>`;
   send(res, status, html, 'text/html; charset=utf-8', 'no-store');
 }
 

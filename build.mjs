@@ -76,10 +76,13 @@ function renderPage(page) {
   const canonical = `${siteUrl}${page.path === '/' ? '/' : page.path}`;
   const image = new URL(page.image, `${siteUrl}/`).href;
   const nav = site.nav
-    .map(
-      (item) =>
-        `<a href="${item.href}"${item.href === page.path ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`,
-    )
+    .map((item) => {
+      const current = item.href === page.path ? ' aria-current="page"' : '';
+      if (item.cta) {
+        return `<a class="btn btn-solid" href="${item.href}"${current}>${escapeHtml(item.label)}</a>`;
+      }
+      return `<a href="${item.href}"${current}>${escapeHtml(item.label)}</a>`;
+    })
     .join('');
   const explore = site.explore.map((item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`).join('');
   const legal = site.legal.map((item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`).join('');
@@ -162,13 +165,16 @@ function sitemap(urls) {
 
 function whatsappGroup() {
   const href = escapeHtml(site.whatsappGroupUrl);
-  return `<div class="wa-join">
+  return `<div class="wa-join reveal">
   <div>
     <p class="eyebrow">WhatsApp group</p>
     <h2>Join the Mental Mastery group.</h2>
     <p>Open the group on this phone or computer. Joining the group is a conversation, not a confirmed seat.</p>
     <a class="btn btn-solid" href="${href}" target="_blank" rel="noopener noreferrer">Join the WhatsApp group</a>
   </div>
+  <figure class="img-reveal">
+    <img src="/images/format-online.jpg" width="1152" height="864" alt="A calm desk set for a live online workshop evening" loading="lazy" />
+  </figure>
 </div>`;
 }
 

@@ -83,19 +83,19 @@ function htmlEmail(payload, submittedAt) {
   const body = rows
     .map(
       ([label, value], index) =>
-        `<tr><td style="padding:12px 14px;width:34%;font-weight:700;vertical-align:top;background:${index % 2 ? '#f7f4ee' : '#fff'};border-bottom:1px solid #eadfce;">${esc(label)}</td><td style="padding:12px 14px;line-height:1.5;border-bottom:1px solid #eadfce;">${esc(value)}</td></tr>`,
+        `<tr><td style="padding:12px 14px;width:34%;font-weight:700;vertical-align:top;background:${index % 2 ? '#eef3f1' : '#fff'};border-bottom:1px solid #d5e0dc;">${esc(label)}</td><td style="padding:12px 14px;line-height:1.5;border-bottom:1px solid #d5e0dc;">${esc(value)}</td></tr>`,
     )
     .join('');
-  const accent = site.mailAccent || '#234237';
-  const paper = site.mailPaper || '#f4efe6';
+  const accent = site.mailAccent || '#0e3b36';
+  const paper = site.mailPaper || '#eef3f1';
   return `<div style="font-family:Poppins,Arial,sans-serif;background:${paper};padding:24px;">
     <table role="presentation" width="100%" style="max-width:640px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;">
-      <tr><td style="background:${accent};color:#fbf8f3;padding:22px 28px;">
+      <tr><td style="background:${accent};color:#f8fbfa;padding:22px 28px;">
         <p style="margin:0 0 6px;letter-spacing:.14em;text-transform:uppercase;font-size:12px;">${esc(site.name)}</p>
         <h1 style="margin:0;font-size:22px;">New website enquiry</h1>
       </td></tr>
       <tr><td style="padding:12px 20px 24px;"><table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px;">${body}</table>
-        <p style="color:#5c675f;font-size:13px;">Reply to this email to reach the visitor. Their address is the Reply-To.</p>
+        <p style="color:#5a6b66;font-size:13px;">Reply to this email to reach the visitor. Their address is the Reply-To.</p>
       </td></tr>
     </table>
   </div>`;
