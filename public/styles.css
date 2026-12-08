@@ -757,9 +757,9 @@ html[data-lang="te"] .brand small {
   background: var(--grad-band);
   background-size: 160% 160%;
   color: #f4f8f6;
-  padding: 2.1rem 0 2.4rem;
+  padding: 2.35rem 0 2.85rem;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   animation: band-shimmer 12s ease-in-out infinite alternate;
 }
 
@@ -770,6 +770,7 @@ html[data-lang="te"] .brand small {
   height: 180%;
   background: radial-gradient(circle, rgba(242, 183, 5, 0.18), transparent 55%);
   pointer-events: none;
+  z-index: 0;
 }
 
 .band::after {
@@ -784,32 +785,50 @@ html[data-lang="te"] .brand small {
     radial-gradient(100% 120% at 20% 120%, transparent 55%, rgba(242, 183, 5, 0.55) 56% 70%, transparent 71%);
   opacity: 0.9;
   pointer-events: none;
+  z-index: 0;
+}
+
+.band > .wrap {
+  width: min(var(--wrap), calc(100% - 2.4rem));
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 
 .word-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
   margin: 0;
-  padding: 0;
+  padding: 0.2rem 0 0.45rem;
   list-style: none;
   position: relative;
+  z-index: 1;
 }
 
 .word-row li {
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  min-width: 0;
+  padding-left: 0.08em;
+  overflow-wrap: break-word;
 }
 
 .word-row span {
   display: block;
-  margin-top: 0.4rem;
-  color: rgba(244, 248, 246, 0.72);
+  margin-top: 0.45rem;
+  color: rgba(244, 248, 246, 0.78);
   font-size: 0.92rem;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 900px) {
+  .band > .wrap {
+    width: min(var(--wrap), calc(100% - 1.4rem));
+  }
 }
 
 .section {
