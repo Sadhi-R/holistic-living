@@ -205,6 +205,13 @@ ${hreflang}  <meta name="robots" content="${robots}" />
   </script>
 </head>
 <body>
+  <div class="ambiance" aria-hidden="true">
+    <span class="ambiance-orb ambiance-orb-a"></span>
+    <span class="ambiance-orb ambiance-orb-b"></span>
+    <span class="ambiance-orb ambiance-orb-c"></span>
+    <span class="ambiance-glow"></span>
+    <span class="ambiance-sparkles"></span>
+  </div>
   <a class="skip" href="#main">${escapeHtml(chrome.skip)}</a>
   <header class="site-header">
     <div class="header-inner">

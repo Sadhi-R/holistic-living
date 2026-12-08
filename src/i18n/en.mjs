@@ -42,8 +42,7 @@ export const chrome = {
   socials: [{ label: 'WhatsApp group', hrefKey: 'whatsappGroup' }],
   footerBlurb:
     'NLP-based personal development with Sampath Kumar, Growth Mindset Mentor. Workshops on inner life, mindset, and self-awareness.',
-  footerNote:
-    'Educational workshops and mentoring. A registered business name, address, and tax details are not published on this site yet.',
+  footerNote: 'Educational workshops and mentoring.',
   brandHome: 'Holistic Living home',
   navPrimary: 'Primary',
   contactIconsLabel: 'Contact',

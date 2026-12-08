@@ -48,7 +48,7 @@ export const site = {
     { value: 'general', label: 'General enquiry' },
   ],
   socials: [{ label: 'WhatsApp group', href: whatsappGroupUrl }],
-  footerNote: 'Educational workshops and mentoring. A registered business name, address, and tax details are not published on this site yet.',
+  footerNote: 'Educational workshops and mentoring.',
   footerBlurb:
     'NLP-based personal development with Sampath Kumar, Growth Mindset Mentor. Workshops on inner life, mindset, and self-awareness.',
 };
