@@ -1,0 +1,91 @@
+---
+title: సంప్రదించండి | Holistic Living
+description: మెంటల్ మాస్టరీ వర్క్‌షాప్‌లు మరియు కృతజ్ఞతా జర్నల్ గురించి Holistic Livingను సంప్రదించండి. కాల్, వాట్సాప్, ఈమెయిల్ లేదా విచారణ పంపండి.
+path: /contact
+image: /images/zen-lotus-stone-garden.png
+---
+<section class="wrap page-hero reveal">
+  <p class="crumbs"><a href="/">హోమ్</a> / సంప్రదింపు</p>
+  <p class="eyebrow">సంప్రదింపు</p>
+  <h1>వర్క్‌షాప్ గురించి <span class="accent">అడగండి.</span></h1>
+  <p class="lede">కాల్, వాట్సాప్ లేదా ఈమెయిల్ కోసం ఐకాన్ నొక్కండి — లేదా కింది ఫారమ్ ఉపయోగించండి. వేదిక మరియు షెడ్యూల్ తేదీ తెరిచినప్పుడు రాతపూర్వకంగా నిర్ధారిస్తాం.</p>
+</section>
+<section class="wrap contact-layout">
+  <aside class="panel contact-card reveal">
+    <div class="contact-visual img-reveal">
+      <img src="/images/zen-lotus-stone-garden.png" width="1024" height="1024" alt="ప్రశాంత అవగాహనను సూచించే జెన్ లోటస్ గార్డెన్" loading="lazy" />
+    </div>
+    <h2>Holistic Living</h2>
+    <p>మెంటర్ {{mentor}}, {{role}}.</p>
+    {{contactIcons}}
+    <p class="help">వేగవంతమైన ప్రత్యుత్తరానికి కాల్ లేదా వాట్సాప్ ఉపయోగించండి. గ్రూప్ లింక్ మెంటల్ మాస్టరీ వర్క్‌షాప్ కోసం.</p>
+    <p class="help" style="margin-top:1rem"><a href="{{whatsappGroupUrl}}" target="_blank" rel="noopener noreferrer">వాట్సాప్ గ్రూప్‌లో చేరండి</a></p>
+  </aside>
+  <div class="panel reveal">
+    <p class="eyebrow">విచారణ ఫారమ్</p>
+    <h2 style="margin:0 0 1rem;font-size:1.55rem">సందేశం పంపండి</h2>
+    <form data-contact-form action="/api/contact" method="post" novalidate>
+      <input type="hidden" name="startedAt" value="" />
+      <div class="hp" aria-hidden="true">
+        <label>ఖాళీగా ఉంచండి <input type="text" name="hp_token" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fullName">పూర్తి పేరు</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="80" />
+          <p class="error" id="err-fullName" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">ఈమెయిల్</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" />
+          <p class="error" id="err-email" hidden></p>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="phone">ఫోన్</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" />
+          <p class="error" id="err-phone" hidden></p>
+        </div>
+        <div class="field">
+          <label for="enquiry">విచారణ రకం</label>
+          <select id="enquiry" name="enquiry" required>
+            <option value="">ఒకటి ఎంచుకోండి</option>
+            <option value="mental-mastery">మెంటల్ మాస్టరీ వర్క్‌షాప్</option>
+            <option value="gratitude-journal">66 రోజుల కృతజ్ఞతా జర్నల్</option>
+            <option value="group">గ్రూప్ లేదా సంస్థ వర్క్‌షాప్</option>
+            <option value="general">సాధారణ విచారణ</option>
+          </select>
+          <p class="error" id="err-enquiry" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">సందేశం</label>
+        <textarea id="message" name="message" required maxlength="4000" placeholder="మీకు ఏమి తెలుసుకోవాలో రాయండి."></textarea>
+        <p class="error" id="err-message" hidden></p>
+      </div>
+      <div class="field">
+        <label class="check">
+          <input type="checkbox" name="consent" value="yes" required />
+          <span>ఈ విచారణకు ప్రత్యుత్తరం ఇవ్వడానికి Holistic Living ఈ వివరాలు ఉపయోగించవచ్చని నేను అంగీకరిస్తున్నాను.</span>
+        </label>
+        <p class="error" id="err-consent" hidden></p>
+      </div>
+      <p class="status" id="form-status" hidden></p>
+      <div class="form-actions">
+        <button class="btn btn-solid" type="submit">
+          <span class="spinner" hidden></span>
+          <span class="submit-label">విచారణ పంపండి</span>
+        </button>
+        <p class="help">మీరు ఇచ్చిన ఈమెయిల్ లేదా ఫోన్ ద్వారా ప్రత్యుత్తరం ఇస్తాం.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    {{whatsappGroup}}
+  </div>
+</section>
+<script src="/js/form-i18n.js" defer></script>
+<script src="/js/contact.js" defer></script>

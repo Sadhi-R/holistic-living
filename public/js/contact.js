@@ -15,6 +15,7 @@ if (form instanceof HTMLFormElement) {
   const label = form.querySelector('.submit-label');
   const fields = ['fullName', 'email', 'phone', 'enquiry', 'message', 'consent'];
   let sending = false;
+  const copy = formCopy();
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -22,17 +23,17 @@ if (form instanceof HTMLFormElement) {
     clearErrors();
     if (status) status.hidden = true;
     const data = new FormData(form);
-    const local = localErrors(data);
+    const local = localErrors(data, copy);
     if (Object.keys(local).length) {
       applyErrors(local);
-      showStatus('bad', local.form || 'Please correct the highlighted fields.');
+      showStatus('bad', local.form || copy.correctFields);
       return;
     }
 
     sending = true;
     if (button instanceof HTMLButtonElement) button.disabled = true;
     if (spinner instanceof HTMLElement) spinner.hidden = false;
-    if (label) label.textContent = 'Sending…';
+    if (label) label.textContent = copy.sending;
 
     try {
       const response = await fetch(form.action, {
@@ -47,18 +48,18 @@ if (form instanceof HTMLFormElement) {
       if (response.ok && body.ok) {
         form.reset();
         if (started instanceof HTMLInputElement) started.value = String(Date.now());
-        showStatus('ok', body.message || 'Thank you. Your enquiry has been sent.');
+        showStatus('ok', body.message || copy.thankYou);
       } else {
         if (body.fields) applyErrors(body.fields);
-        showStatus('bad', body.error || body.message || 'We could not send your enquiry. Please try again.');
+        showStatus('bad', body.error || body.message || copy.sendFailed);
       }
     } catch {
-      showStatus('bad', 'We could not reach the server. Check your connection, or call or WhatsApp us. Your details are still in the form.');
+      showStatus('bad', copy.networkError);
     } finally {
       sending = false;
       if (button instanceof HTMLButtonElement) button.disabled = false;
       if (spinner instanceof HTMLElement) spinner.hidden = true;
-      if (label) label.textContent = 'Send enquiry';
+      if (label) label.textContent = copy.send;
     }
   });
 
@@ -98,21 +99,42 @@ if (form instanceof HTMLFormElement) {
   }
 }
 
-function localErrors(data) {
+function formCopy() {
+  const lang = document.documentElement.getAttribute('data-lang') === 'te' || document.documentElement.lang === 'te' ? 'te' : 'en';
+  const bundle = window.HOLISTIC_FORM_I18N;
+  if (bundle?.[lang]) return bundle[lang];
+  return {
+    correctFields: 'Please correct the highlighted fields.',
+    sending: 'Sending…',
+    send: 'Send enquiry',
+    thankYou: 'Thank you. Your enquiry has been sent.',
+    sendFailed: 'We could not send your enquiry. Please try again.',
+    networkError:
+      'We could not reach the server. Check your connection, or call or WhatsApp us. Your details are still in the form.',
+    fullName: 'Enter your full name using letters, spaces, hyphens, or apostrophes.',
+    email: 'Enter a valid email address so we can reply.',
+    phone:
+      'Enter a valid phone number. Indian mobile numbers should be 10 digits starting with 6, 7, 8, or 9.',
+    message: 'Please write at least a short message (10 characters or more).',
+    consent: 'Please confirm that we may use these details to reply to you.',
+  };
+}
+
+function localErrors(data, copy) {
   const errors = {};
   const name = String(data.get('fullName') || '').trim();
   if (!/^[\p{L}][\p{L}\s.'-]{1,79}$/u.test(name)) {
-    errors.fullName = 'Enter your full name using letters, spaces, hyphens, or apostrophes.';
+    errors.fullName = copy.fullName;
   }
   const email = String(data.get('email') || '').trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Enter a valid email address so we can reply.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = copy.email;
   const phone = String(data.get('phone') || '').replace(/[\s().-]/g, '');
   if (!/^(?:\+91|91|0)?[6-9]\d{9}$/.test(phone) && !/^\+[1-9]\d{7,14}$/.test(phone)) {
-    errors.phone = 'Enter a valid phone number. Indian mobile numbers should be 10 digits starting with 6, 7, 8, or 9.';
+    errors.phone = copy.phone;
   }
   if (String(data.get('message') || '').trim().length < 10) {
-    errors.message = 'Please write at least a short message (10 characters or more).';
+    errors.message = copy.message;
   }
-  if (data.get('consent') !== 'yes') errors.consent = 'Please confirm that we may use these details to reply to you.';
+  if (data.get('consent') !== 'yes') errors.consent = copy.consent;
   return errors;
 }

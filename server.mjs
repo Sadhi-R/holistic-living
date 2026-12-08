@@ -41,8 +41,11 @@ const server = http.createServer(async (req, res) => {
     }
     const file = resolveFile(url.pathname);
     if (!file) {
-      const missing = path.join(root, '404.html');
-      const body = fs.existsSync(missing) ? fs.readFileSync(missing) : 'Not found';
+      const te = url.pathname === '/te' || url.pathname.startsWith('/te/');
+      const missing = path.join(root, te ? 'te' : '', '404.html');
+      const fallback = path.join(root, '404.html');
+      const chosen = fs.existsSync(missing) ? missing : fallback;
+      const body = fs.existsSync(chosen) ? fs.readFileSync(chosen) : 'Not found';
       send(res, 404, body, 'text/html; charset=utf-8');
       return;
     }

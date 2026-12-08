@@ -31,7 +31,7 @@ server.stderr.on('data', (chunk) => {
 
 try {
   await waitFor(`http://127.0.0.1:${port}/`);
-  const paths = ['/', '/about', '/programs', '/programs/mental-mastery', '/programs/gratitude-journal', '/gallery', '/contact', '/privacy', '/terms', '/disclaimer', '/cancellation', '/sitemap.xml', '/robots.txt'];
+  const paths = ['/', '/about', '/programs', '/programs/mental-mastery', '/programs/gratitude-journal', '/contact', '/privacy', '/terms', '/disclaimer', '/cancellation', '/te/', '/te/about', '/te/programs', '/te/programs/mental-mastery', '/te/programs/gratitude-journal', '/te/contact', '/te/privacy', '/te/terms', '/te/disclaimer', '/te/cancellation', '/sitemap.xml', '/robots.txt'];
   for (const item of paths) {
     const response = await fetch(`http://127.0.0.1:${port}${item}`);
     if (!response.ok) throw new Error(`${item} returned ${response.status}`);
@@ -39,15 +39,27 @@ try {
     if (html.includes('10xwealthcreators@gmail.com') || html.includes('+91 88978 68747')) {
       throw new Error(`${item} contains Business Startup School contact details`);
     }
-    if ((item === '/' || item === '/contact') && !html.includes('https://chat.whatsapp.com/FYN5uO1TqPN1BCLjXB0Sdi')) {
+    if ((item === '/' || item === '/contact' || item === '/te/' || item === '/te/contact') && !html.includes('https://chat.whatsapp.com/FYN5uO1TqPN1BCLjXB0Sdi')) {
       throw new Error(`${item} is missing the WhatsApp group link`);
     }
     if (html.includes('/images/whatsapp-group-qr.png')) {
       throw new Error(`${item} still shows the WhatsApp group QR`);
     }
+    if (item.startsWith('/te') && item !== '/te/' && !html.includes('data-lang="te"') && !html.includes('lang="te"')) {
+      throw new Error(`${item} is missing Telugu lang markers`);
+    }
+    if ((item === '/' || item === '/te/') && !html.includes('data-lang-set')) {
+      throw new Error(`${item} is missing the language switch`);
+    }
   }
   const missing = await fetch(`http://127.0.0.1:${port}/missing-page`);
   if (missing.status !== 404) throw new Error('missing page was not a 404');
+  const missingTe = await fetch(`http://127.0.0.1:${port}/te/missing-page`);
+  if (missingTe.status !== 404) throw new Error('missing Telugu page was not a 404');
+  const te404 = await missingTe.text();
+  if (!te404.includes('ఈ పేజీ ఇక్కడ లేదు') && !te404.includes('lang="te"')) {
+    throw new Error('Telugu 404 page was not served for /te/missing-page');
+  }
 
   const bad = await post({ fullName: 'A', email: 'nope', phone: '123', enquiry: 'general', message: 'hi', consent: 'yes', startedAt: String(Date.now() - 5000) });
   if (bad.status !== 422) throw new Error(`invalid form returned ${bad.status}`);

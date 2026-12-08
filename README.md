@@ -6,7 +6,8 @@ The site is a small Node.js application. It has no npm dependencies. Node.js 20 
 
 ## What the site includes
 
-- Home, about, programmes, workshop detail, gratitude journal, gallery, and contact
+- Home, about, programmes, workshop detail, gratitude journal, and contact
+- English and Telugu (`/te/…`) with an EN | తెలుగు switch (same UX pattern as 10X Wealth Creators)
 - Privacy policy, terms, disclaimer, and cancellation, refund, and rescheduling
 - A contact form with client and server validation, a spam honeypot, a short wait before submit, and a limit of 10 submissions an hour for each IP address
 - Server-side email, with the visitor’s address set as Reply-To

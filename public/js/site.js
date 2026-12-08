@@ -1,16 +1,31 @@
 document.documentElement.classList.add('js');
 
+const LANG_KEY = 'holistic-lang';
+
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
+
+document.querySelectorAll('[data-lang-set]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const next = link.getAttribute('data-lang-set') === 'te' ? 'te' : 'en';
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch {
+      /* private browsing */
+    }
+  });
+});
 
 const button = document.querySelector('.nav-toggle');
 const nav = document.querySelector('#site-nav');
 const header = document.querySelector('.site-header');
+const menuLabel = button?.getAttribute('data-label-menu') || 'Menu';
+const closeLabel = button?.getAttribute('data-label-close') || 'Close';
 
 function setMenu(open) {
   nav?.classList.toggle('open', open);
   button?.setAttribute('aria-expanded', open ? 'true' : 'false');
-  if (button) button.textContent = open ? 'Close' : 'Menu';
+  if (button) button.textContent = open ? closeLabel : menuLabel;
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
@@ -64,7 +79,6 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     { threshold: 0.08, rootMargin: '0px 0px -4% 0px' },
   );
 
-  // Show anything already in the first viewport immediately so the hero never flashes empty.
   for (const el of revealables) {
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {

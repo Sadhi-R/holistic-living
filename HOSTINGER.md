@@ -78,7 +78,7 @@ A Hostinger mailbox can be used instead. In hPanel, create the mailbox, then use
 
 ## 6. Check the live site
 
-- Open `/`, `/about`, `/programs`, `/programs/mental-mastery`, `/programs/gratitude-journal`, `/gallery`, `/contact`, and each policy page.
+- Open `/`, `/about`, `/programs`, `/programs/mental-mastery`, `/programs/gratitude-journal`, `/contact`, and each policy page.
 - Confirm the phone is +91 79810 88978, WhatsApp is +91 80960 80360, and the email is ecs.sampathkumar@gmail.com.
 - Submit the form with a bad email and confirm the message stays on the page.
 - Submit a real test enquiry from an address you control.
