@@ -7,6 +7,29 @@ import { getChrome, localePrefix, localizeHtml, withLocalePath } from './src/i18
 loadEnv();
 
 const siteUrl = (process.env.PUBLIC_SITE_URL || `http://localhost:${site.defaultPort}`).replace(/\/$/, '');
+const siteHostname = new URL(siteUrl).hostname;
+const isLocalBuild = siteHostname === 'localhost' || siteHostname === '127.0.0.1' || siteHostname === '[::1]';
+const metaPixelCode =
+  site.metaPixelId && !isLocalBuild
+    ? `  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '${site.metaPixelId}');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=${site.metaPixelId}&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+`
+    : '';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
@@ -203,7 +226,7 @@ ${hreflang}  <meta name="robots" content="${robots}" />
       document.documentElement.setAttribute('data-lang', lang);
     })();
   </script>
-</head>
+${metaPixelCode}</head>
 <body>
   <div class="ambiance" aria-hidden="true">
     <span class="ambiance-orb ambiance-orb-a"></span>
